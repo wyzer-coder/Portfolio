@@ -1,28 +1,21 @@
-# Visveshwaran Muthu Venakatesh — Portfolio
+# Visveshwaran: personal website
 
-Personal portfolio built with plain HTML, CSS, and JavaScript — no framework, no build step.
+A one-page site built around one idea: from noise to calm. A messy soundwave settles into a smooth line as you scroll, and that line runs down the page.
 
-## Development
+Plain HTML, CSS and JavaScript. No build step.
 
-Open [index.html](index.html) directly in a browser, or serve the folder so absolute paths and `fetch` behave normally:
+## Run it
 
-```bash
-python3 -m http.server 5500
-```
+Open [index.html](index.html) in a browser.
 
-Then visit `http://localhost:5500`.
+## Files
 
-## Structure
+- [index.html](index.html): all the text, sections and SVG icons.
+- [style.css](style.css): colours, fonts, spacing and phone/laptop layouts.
+- [script.js](script.js): the wave, the calm line, the equalizer and the counting number.
+- [old-site/](old-site/): the previous version, kept for reference.
+- [mydetials.md](mydetials.md) and [portfolio.md](portfolio.md): earlier notes.
 
-- [index.html](index.html) — page markup and static content (hero, about, contact, nav).
-- [css/style.css](css/style.css) — all styling (design tokens, layout, components).
-- [js/data.js](js/data.js) — editable site content: skills, focus areas, projects, journey, experience, gallery. Edit this file to update the site without touching markup.
-- [js/icons.js](js/icons.js) — inline SVG icon set.
-- [js/app.js](js/app.js) — rendering + interaction logic (nav, filters, scroll reveal, live GitHub repo fetch).
+## Put it on GitHub Pages
 
-## Content
-
-- [portfolio.md](portfolio.md) — original design/content brief.
-- [mydetials.md](mydetials.md) — source content used to fill in the site.
-
-Placeholder projects live in `js/data.js` (`projects` array) and the Experience entry (`experienceEntries`) — replace as real projects/details are confirmed.
+In the repository, go to Settings > Pages, choose "Deploy from a branch", then pick `main` and `/ (root)`.

@@ -1,0 +1,518 @@
+/* ---------- Colours, fonts and spacing used everywhere ---------- */
+:root {
+  --bg: #0b0f1a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9aa0ab;
+  --blue: #3b82f6;
+  --border: #1f2937;
+
+  --heading: "Space Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --rail: clamp(14px, 4vw, 48px); /* gap between the text and the calm line */
+  --side: calc(var(--rail) * 2); /* smallest space at the screen edges */
+}
+
+/* ---------- Basics ---------- */
+*,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+main {
+  position: relative; /* the calm line is placed inside this */
+}
+
+section {
+  position: relative;
+  padding: clamp(100px, 16vw, 170px) 0;
+}
+
+/* Keeps content centred and at most 1000px wide */
+.wrap {
+  position: relative;
+  width: min(1000px, 100% - 2 * var(--side));
+  margin: 0 auto;
+}
+
+/* Clear outline for keyboard users */
+a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 20;
+  padding: 10px 18px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Top nav ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: rgb(11 15 26 / 85%);
+  backdrop-filter: blur(10px);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0px, 2vw, 20px);
+}
+
+nav a {
+  padding: 14px clamp(4px, 2.4vw, 9px);
+  color: var(--muted);
+  font-size: clamp(0.8125rem, 4.1vw, 0.9375rem);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--text);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border: 1px solid #4b5563;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.button:hover {
+  border-color: var(--text);
+}
+
+/* Dark text on blue is easier to read than white on blue */
+.button-main {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--bg);
+}
+
+.button-main:hover {
+  border-color: #60a5fa;
+  background: #60a5fa;
+}
+
+/* ---------- Line icons ---------- */
+.icon,
+.button-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  color: var(--blue);
+}
+
+.button-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- The calm line that runs down the page ---------- */
+.calm-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.calm-line path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease-out;
+}
+
+.line-core {
+  stroke-width: 2;
+}
+
+.line-glow {
+  stroke-width: 10;
+  opacity: 0.16;
+}
+
+.line-end {
+  fill: var(--blue);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.line-end.show {
+  opacity: 1;
+}
+
+/* ---------- 1. Hero ---------- */
+/* Taller than the screen, so the wave has time to settle while you scroll */
+.hero {
+  height: 170vh;
+  height: 170svh;
+  padding: 0;
+}
+
+.hero-screen {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  padding-bottom: 24vh; /* lifts the text above the middle of the wave */
+  overflow: hidden;
+}
+
+#wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 12.4vw, 8.5rem);
+  letter-spacing: -0.045em;
+}
+
+.hero-line {
+  margin-top: 20px;
+  font-family: var(--heading);
+  font-size: clamp(1.375rem, 4vw, 2.25rem);
+  line-height: 1.3;
+}
+
+.hero-small {
+  margin: 8px 0 36px;
+  text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg); /* keeps it readable over the wave */
+}
+
+/* ---------- 2. About ---------- */
+.about-lead {
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
+}
+
+.about-text {
+  display: grid;
+  gap: 20px;
+  max-width: 600px;
+  margin-top: 56px;
+  color: var(--muted);
+}
+
+/* ---------- 3. Journey ---------- */
+.timeline {
+  display: grid;
+  gap: clamp(56px, 9vw, 96px);
+  margin-top: 80px;
+}
+
+.timeline li {
+  position: relative;
+}
+
+/* The dot, placed on the calm line */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: calc(-1 * var(--rail) - 7px);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.timeline h3 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.timeline p {
+  max-width: 560px;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* ---------- 4. Made ---------- */
+.cards {
+  display: grid;
+  gap: 20px;
+  margin-top: 64px;
+}
+
+.card {
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.card h3 {
+  margin-top: 48px;
+  font-size: 1.5rem;
+}
+
+.card p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* ---------- 5. Music ---------- */
+.equalizer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 120px;
+  margin: 48px 0;
+}
+
+.equalizer span {
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--blue);
+  transform: scaleY(var(--low));
+  animation: bounce 1.6s ease-in-out infinite alternate paused;
+}
+
+.equalizer.playing span {
+  animation-play-state: running;
+}
+
+@keyframes bounce {
+  to {
+    transform: scaleY(var(--high));
+  }
+}
+
+.big-number {
+  font-family: var(--heading);
+  font-size: clamp(4.5rem, 23vw, 13rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.number-note {
+  margin-top: 16px;
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+}
+
+.music-lists {
+  display: grid;
+  gap: 48px;
+  margin-top: 80px;
+}
+
+.music-lists h3,
+.book h3 {
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.genre p {
+  margin-top: 8px;
+  font-family: var(--heading);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.music-lists ol {
+  margin-top: 8px;
+  counter-reset: place;
+}
+
+.music-lists li {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  counter-increment: place;
+}
+
+.music-lists li::before {
+  content: counter(place);
+  width: 1ch;
+  color: var(--muted);
+}
+
+.book {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 64px;
+  padding: 20px 28px 20px 24px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.book .icon {
+  width: 36px;
+  height: 36px;
+}
+
+/* ---------- 6. What I believe ---------- */
+#believe {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+#believe h2 {
+  color: var(--muted);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.belief {
+  margin-top: 28px;
+  font-family: var(--heading);
+  font-size: clamp(2.75rem, 10.5vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.belief span {
+  display: block;
+}
+
+/* ---------- 7. Contact ---------- */
+#contact p {
+  margin-top: 24px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+footer {
+  padding: 32px 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- Soft fade-in (only when JavaScript is running) ---------- */
+.js .fade {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.js .fade.show {
+  opacity: 1;
+}
+
+/* ---------- Laptop ---------- */
+@media (min-width: 800px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .music-lists {
+    grid-template-columns: 1fr 1.3fr 1.3fr;
+  }
+}
+
+/* ---------- Visitors who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero {
+    height: auto;
+  }
+
+  .js .fade {
+    opacity: 1;
+  }
+
+  .js .fade,
+  .calm-line *,
+  .button {
+    transition: none;
+  }
+
+  .equalizer span {
+    animation: none;
+  }
+}
